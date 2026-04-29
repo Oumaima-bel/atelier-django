@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+
+{% block title %}Modifier profil{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Modifier mon profil</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Enregistrer
+        </button>
+    </form>
+</div>
+{% endblock %}

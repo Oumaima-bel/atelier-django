@@ -1,0 +1,14 @@
+{%extends 'layout.html'%}
+
+{%block title%} Détaille de la catégorie {%endblock%}
+
+{%block content%}
+<h1>Produits dans la catégorie: {{ category.name }}</h1>
+<ul>
+    {% for product in products %}
+        <li><a href="{% url 'product_detail' product.id %}">{{ product.name }} </a></li>
+    {% empty %}
+        <p>Aucun produit dans cette catégorie.</p>
+    {% endfor %}
+</ul>
+<a href="{% url 'category_list' %}">Retour aux catégories</a>
