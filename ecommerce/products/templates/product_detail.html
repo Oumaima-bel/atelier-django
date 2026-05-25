@@ -1,21 +1,96 @@
-{%extends 'layout.html'%}
+{% extends 'layout.html' %}
 
-{%block title%} Détaille du produit: {%endblock%}
+{% block title %}Détail du produit{% endblock %}
 
-{%block content%}
+{% block content %}
 
-<h1>{{product.name}}</h1>
+<div class="container py-5">
 
-{% if product.image %}
-    <img src="{{ product.image.url }}" width="250" alt="{{ product.name }}">
-{% endif %}
+    <div class="card border-0 shadow-lg"
+         style="
+            border-radius:25px;
+            overflow:hidden;
+            background:linear-gradient(to bottom right,#fff8f2,#fff0f6);
+         ">
 
-<p><strong>Description: </strong>{{ product.description }}</p>
-<p><strong>Prix: </strong>{{ product.price }}</p>
-<p><strong>Stock: </strong>{{ product.stock }}</p>
-<p><strong>Catégorie: </strong>
-    <a href="{% url 'category_detail' product.category.id %}">{{ product.category.name }} </a>
-</p>
+        <div class="row g-0">
 
-<a href="{% url 'product_list' %}">Retour à liste des produits</a>
-{%endblock%}
+            <div class="col-md-5">
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}"
+                         class="img-fluid h-100"
+                         alt="{{ product.name }}"
+                         style="
+                            height:300px;
+                            object-fit:contain;
+                            background-color:#fff;
+                            padding:10px;
+                            width:100%;
+                            min-height:450px;
+                         ">
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-7">
+
+                <div class="card-body p-5">
+
+                    <h1 class="fw-bold mb-4"
+                        style="color:#3c9ae8;"> 
+                        {{ product.name }}
+                    </h1>
+
+                    <p class="mb-4 text-muted fs-5">
+                        {{ product.description }}
+                    </p>
+
+                    <div class="mb-3">
+                        <span class="fw-bold">Prix :</span>
+                        <span style="color:#f4a261;">
+                            {{ product.price }} MAD
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="fw-bold">Stock :</span>
+                        {{ product.stock }}
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="fw-bold">Catégorie :</span>
+
+                        <a href="{% url 'category_detail' product.category.id %}"
+                           style="
+                                text-decoration:none;
+                                color:#3c9ae8;
+                                font-weight:600;
+                           ">
+                            {{ product.category.name }}
+                        </a>
+                    </div>
+
+                    <a href="{% url 'product_list' %}"
+                       class="btn px-4 py-2"
+                       style="
+                            background:linear-gradient(90deg,#ffb36b,#ffb35b);
+                            color:white;
+                            border:none;
+                            border-radius:15px;
+                            font-weight:600;
+                       ">
+                        ← Retour aux produits
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

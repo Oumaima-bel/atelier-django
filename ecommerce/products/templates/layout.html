@@ -1,91 +1,186 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #fff7f0, #fff1f7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #5c4b51;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #3c9ae8, #46bdec);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);  
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 8px;
+            transition: 0.3s ease;
+            border-radius: 10px;
+            padding: 8px 14px !important;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .navbar-text {
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn-outline-light {
+            border-radius: 20px;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: white;
+            color: #8fdaff;
+        }
+
+        /* Main content */
+        main {
+            flex: 1;
+        }
+
+        .container {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(255,255,255,0.7);
+            padding: 15px;
+            color: #8a6f77;
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-<div class="container-fluid">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
 
-<a class="navbar-brand" href="{% url 'product_list' %}">
-E-Commerce
-</a>
+            <a class="navbar-brand" href="{% url 'product_list' %}">
+                E-Commerce
+            </a>
 
-<button class="navbar-toggler" type="button"
-data-bs-toggle="collapse"
-data-bs-target="#navbarNavAltMarkup"
-aria-controls="navbarNavAltMarkup"
-aria-expanded="false"
-aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavAltMarkup"
+                    aria-controls="navbarNavAltMarkup"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-<div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-<div class="navbar-nav">
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav align-items-center ms-auto">
 
-<a class="nav-link active" href="{% url 'product_list' %}">
-Accueil
-</a>
+                    <a class="nav-link active" href="{% url 'product_list' %}">
+                        Accueil
+                    </a>
 
-<a class="nav-link" href="{% url 'product_list' %}">
-Produits
-</a>
+                    <a class="nav-link" href="{% url 'product_list' %}">
+                        Produits
+                    </a>
 
-{% if user.is_authenticated %}
+                    {% if user.is_authenticated %}
 
-<a class="nav-link" href="{% url 'profile' %}">
-Mon profil
-</a>
+                    <a class="nav-link" href="{% url 'profile' %}">
+                        Mon profil
+                    </a>
 
-<span class="navbar-text text-white mx-3">
-Bonjour, {{ user.username }}
-</span>
+                    <span class="navbar-text text-white mx-3">
+                        Bonjour, {{ user.username }}
+                    </span>
 
-<form method="post" action="{% url 'logout' %}" class="d-inline">
-{% csrf_token %}
-<button type="submit" class="btn btn-outline-light">
-Déconnexion
-</button>
-</form>
+                    <form method="post" action="{% url 'logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light">
+                            Déconnexion
+                        </button>
+                    </form>
 
-{% else %}
+                    {% else %}
 
-<a class="nav-link" href="{% url 'login' %}">
-Connexion
-</a>
+                    <a class="nav-link" href="{% url 'login' %}">
+                        Connexion
+                    </a>
 
-<a class="nav-link" href="{% url 'signup' %}">
-Créer un compte
-</a>
+                    <a class="nav-link" href="{% url 'signup' %}">
+                        Créer un compte
+                    </a>
 
-{% endif %}
+                    {% endif %}
 
-</div>
-</div>
-</div>
-</nav>
+                </div>
+            </div>
+        </div>
+    </nav>
 </header>
 
-<main class="container mt-4">
-{% block content %}
-{% endblock %}
+<main class="container mt-5">
+    {% block content %}
+    {% endblock %}
 </main>
 
-<footer class="text-center mt-5 mb-3">
-Copyright © EMI 2026
+<footer class="text-center mt-5">
+    Copyright © EMI 2026 - E-Commerce Store
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-crossorigin="anonymous">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

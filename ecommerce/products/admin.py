@@ -4,6 +4,8 @@ from .models import Category, Product
 # Register your models here.
 # sur github atelier 2 readme
 
+# admin.site.register(Product)
+
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ('name','created_at')

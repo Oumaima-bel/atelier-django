@@ -17,7 +17,7 @@ def category_list(request):
 
 def category_detail(request,id):
     category = get_object_or_404(Category,id=id)
-    products = Product.objects.all()
+    products = category.products.all()
     return render(request,'category_detail.html',{'category':category,'products':products})
 
 
